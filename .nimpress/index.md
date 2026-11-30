@@ -1,12 +1,9 @@
 ---
-layout: doc
 title: Samna Migrate
 description: The migration runner for every Go service in the Samna stack, applying versioned SQL through an audited ledger.
 tags: samna migrate, smig, migrations, postgres, samna_migrate
 lastUpdated: true
 ---
-
-# Samna Migrate
 
 Samna Migrate is the migration runner for every Go service in the Samna stack. Its CLI binary `smig` installs to `GOPATH/bin/smig`. Samna Migrate walks a `migrate.yml` step file, applies SQL files in version order, and records every apply in the `samna_migrate` schema as the deployed ledger. CI gates a deploy behind an operator acknowledged local upgrade.
 
