@@ -3,8 +3,8 @@ package apply
 import (
 	"context"
 	"fmt"
-	"github.com/nimling/nimbody/respond"
-	"github.com/nimling/nimbody/stream"
+	"github.com/nimling/nimbody/v2/respond"
+	"github.com/nimling/nimbody/v2/stream"
 	"os"
 	"path/filepath"
 	"time"

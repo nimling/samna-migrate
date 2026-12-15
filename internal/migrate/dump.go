@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	nimcli "github.com/nimling/nimbody/cli"
+	nimcli "github.com/nimling/nimbody/v2/cli"
 	"github.com/nimling/samna-migrate/internal/config"
 	"github.com/nimling/samna-migrate/internal/data"
 	"github.com/nimling/samna-migrate/internal/db"

@@ -4,7 +4,7 @@ import (
 	"io/fs"
 	"path"
 
-	nimcli "github.com/nimling/nimbody/cli"
+	nimcli "github.com/nimling/nimbody/v2/cli"
 	root "github.com/nimling/samna-migrate"
 	"github.com/nimling/samna-migrate/internal/log"
 )

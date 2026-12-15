@@ -1,7 +1,7 @@
 package migrate
 
 import (
-	nimcli "github.com/nimling/nimbody/cli"
+	nimcli "github.com/nimling/nimbody/v2/cli"
 )
 
 var settings = &nimcli.Settings{Name: "smig", Prefix: "SMIG_", Keys: []nimcli.Setting{

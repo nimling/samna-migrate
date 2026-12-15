@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	nimcli "github.com/nimling/nimbody/cli"
+	nimcli "github.com/nimling/nimbody/v2/cli"
 	"github.com/nimling/samna-migrate/internal/log"
 	"github.com/nimling/samna-migrate/pkg/cli"
 	"github.com/spf13/cobra"

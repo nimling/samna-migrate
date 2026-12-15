@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	nimcli "github.com/nimling/nimbody/cli"
-	"github.com/nimling/nimbody/respond"
-	"github.com/nimling/nimbody/stream"
+	nimcli "github.com/nimling/nimbody/v2/cli"
+	"github.com/nimling/nimbody/v2/respond"
+	"github.com/nimling/nimbody/v2/stream"
 	"github.com/nimling/samna-migrate/internal/config"
 	"github.com/nimling/samna-migrate/internal/data"
 	"github.com/nimling/samna-migrate/internal/db"

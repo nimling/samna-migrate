@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM golang:1.25-alpine AS smig-build
+FROM golang:1.26-alpine AS smig-build
 RUN apk add --no-cache git
 ENV GOPRIVATE=github.com/nimling/*
 ENV GOSUMDB=off

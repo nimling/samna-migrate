@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/nimling/samna-migrate/internal/steps"
 	"github.com/spf13/pflag"
 )
 
@@ -72,6 +73,32 @@ func TestEnvFileYieldsToProcess(t *testing.T) {
 	runConfig(t, "config", "get", "--env="+path)
 	if got := os.Getenv("PGHOST"); got != "from_env" {
 		t.Errorf("PGHOST: got %q, want the process value", got)
+	}
+}
+
+func TestEnvFileDropsTheWorkingDotenvDebugUser(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("HOME", dir)
+	t.Chdir(dir)
+	if err := os.WriteFile(filepath.Join(dir, ".env"), []byte("SAUTH_DEBUG_USER_ID=abc\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, ".env.tst")
+	if err := os.WriteFile(path, []byte("PGHOST=tst.example\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("SAUTH_DEBUG_USER_ID", "abc")
+	t.Setenv("PGHOST", "")
+	os.Unsetenv("PGHOST")
+	seed := steps.Step{If: `[ -n "$SAUTH_DEBUG_USER_ID" ]`}
+	runConfig(t, "config", "get", "--env="+path)
+	if seed.Active() {
+		t.Errorf("debug seed: active with SAUTH_DEBUG_USER_ID %q from the working .env", os.Getenv("SAUTH_DEBUG_USER_ID"))
+	}
+	t.Setenv("SAUTH_DEBUG_USER_ID", "abc")
+	runConfig(t, "config", "get")
+	if !seed.Active() {
+		t.Error("debug seed: inactive without --env")
 	}
 }
 
